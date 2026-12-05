@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { KeyRound, ShieldCheck } from 'lucide-react';
+import { Globe, KeyRound, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
 import { requestServerOtp, resetPasswordWithServerOtp } from '@/lib/sms/mactechSmsService';
 import { loginSchema, registerUserSchema } from '@/lib/validation/schemas';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 import { useAuthTenant } from './AuthTenantProvider';
 import { AlertBanner, Button, Card } from '@/components/ui/primitives';
 import type { z } from 'zod';
@@ -15,19 +16,26 @@ type RegisterValues = z.infer<typeof registerUserSchema>;
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   const { configured } = useAuthTenant();
+  const { language, toggleLanguage, t } = useI18n();
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12 overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[720px] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl"
       />
+      <div className="absolute right-4 top-4 z-10">
+        <Button variant="secondary" size="sm" onClick={toggleLanguage}>
+          <Globe className="h-3.5 w-3.5" />
+          <span>{language === 'sw' ? 'SW → EN' : 'EN → SW'}</span>
+        </Button>
+      </div>
       <Link to="/" className="relative z-10 mb-6 flex items-center gap-2.5">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand font-display text-base font-extrabold text-white shadow-glow">
           M
         </div>
         <div>
           <p className="font-display text-lg font-bold text-navy leading-none">MacRoll</p>
-          <p className="text-[11px] text-mutedInk">Simplifying People. Empowering Businesses.</p>
+          <p className="text-[11px] text-mutedInk">{t('brand.tagline')}</p>
         </div>
       </Link>
 
@@ -53,6 +61,7 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
 export function LoginPage() {
   const navigate = useNavigate();
   const { hydrateSession } = useAuthTenant();
+  const { t } = useI18n();
   const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
@@ -75,21 +84,21 @@ export function LoginPage() {
   };
 
   return (
-    <AuthShell title="Sign in to MacRoll" subtitle="Access your company HRMS & Payroll workspace.">
+    <AuthShell title={t('auth.loginTitle')} subtitle={t('auth.loginSubtitle')}>
       {serverError && <AlertBanner tone="error" message={serverError} className="mb-4" />}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="macroll-label">Work Email</label>
+          <label className="macroll-label">{t('auth.email')}</label>
           <input type="email" className="macroll-input" placeholder="admin@company.co.tz" {...register('email')} />
           {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
         </div>
 
         <div>
           <div className="flex items-center justify-between">
-            <label className="macroll-label">Password</label>
+            <label className="macroll-label">{t('auth.password')}</label>
             <Link to="/forgot-password" className="text-xs font-semibold text-brand hover:underline">
-              Forgot password?
+              {t('auth.forgotPassword')}
             </Link>
           </div>
           <input type="password" className="macroll-input" placeholder="••••••••" {...register('password')} />
@@ -97,14 +106,14 @@ export function LoginPage() {
         </div>
 
         <Button type="submit" variant="primary" className="w-full" loading={isSubmitting}>
-          Sign In
+          {t('auth.signIn')}
         </Button>
       </form>
 
       <p className="mt-6 text-center text-xs text-mutedInk">
-        New organization?{' '}
+        {t('auth.newOrg')}{' '}
         <Link to="/register" className="font-semibold text-brand hover:underline">
-          Create a company account
+          {t('auth.createCompanyAccount')}
         </Link>
       </p>
     </AuthShell>
@@ -114,6 +123,7 @@ export function LoginPage() {
 export function RegisterPage() {
   const navigate = useNavigate();
   const { hydrateSession } = useAuthTenant();
+  const { t } = useI18n();
   const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
@@ -156,52 +166,49 @@ export function RegisterPage() {
   };
 
   return (
-    <AuthShell
-      title="Register Company Admin Account"
-      subtitle="Step 1: Create your Company Owner account, then provision your isolated company workspace."
-    >
+    <AuthShell title={t('auth.registerTitle')} subtitle={t('auth.registerSubtitle')}>
       {serverError && <AlertBanner tone="error" message={serverError} className="mb-4" />}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="macroll-label">Full Name</label>
+          <label className="macroll-label">{t('auth.fullName')}</label>
           <input className="macroll-input" placeholder="Amina Juma" {...register('fullName')} />
           {errors.fullName && <p className="mt-1 text-xs text-rose-600">{errors.fullName.message}</p>}
         </div>
 
         <div>
-          <label className="macroll-label">Business Email</label>
+          <label className="macroll-label">{t('auth.businessEmail')}</label>
           <input type="email" className="macroll-input" placeholder="amina@company.co.tz" {...register('email')} />
           {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>}
         </div>
 
         <div>
-          <label className="macroll-label">Phone Number (Tanzania / E.164)</label>
+          <label className="macroll-label">{t('auth.phone')} (Tanzania / E.164)</label>
           <input className="macroll-input" placeholder="+255712345678" {...register('phoneNumber')} />
           {errors.phoneNumber && <p className="mt-1 text-xs text-rose-600">{errors.phoneNumber.message}</p>}
         </div>
 
         <div>
-          <label className="macroll-label">Password</label>
+          <label className="macroll-label">{t('auth.password')}</label>
           <input type="password" className="macroll-input" placeholder="Min 8 chars, 1 uppercase, 1 number" {...register('password')} />
           {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
         </div>
 
         <div>
-          <label className="macroll-label">Confirm Password</label>
+          <label className="macroll-label">{t('auth.confirmPassword')}</label>
           <input type="password" className="macroll-input" placeholder="Repeat password" {...register('confirmPassword')} />
           {errors.confirmPassword && <p className="mt-1 text-xs text-rose-600">{errors.confirmPassword.message}</p>}
         </div>
 
         <Button type="submit" variant="accent" className="w-full" loading={isSubmitting}>
-          Continue to Company Setup
+          {t('auth.continueSetup')}
         </Button>
       </form>
 
       <p className="mt-6 text-center text-xs text-mutedInk">
-        Already registered?{' '}
-        <Link to="/login" className="font-semibold text-navy hover:underline">
-          Sign in
+        {t('auth.alreadyRegistered')}{' '}
+        <Link to="/login" className="font-semibold text-brand hover:underline">
+          {t('auth.signIn')}
         </Link>
       </p>
     </AuthShell>

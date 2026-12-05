@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useAuthTenant } from '@/modules/auth/AuthTenantProvider';
+import { useI18n } from '@/lib/i18n/I18nProvider';
 import {
   fetchCompanySubscription,
   fetchEmployees,
@@ -35,6 +36,7 @@ import { formatCurrency, formatDate } from '@/lib/utils';
 
 export function CompanyDashboardPage() {
   const { activeCompany, hasPermission } = useAuthTenant();
+  const { t } = useI18n();
   const companyId = activeCompany?.id;
   const currency = activeCompany?.default_currency ?? 'TZS';
 
@@ -100,28 +102,28 @@ export function CompanyDashboardPage() {
 
   const setupSteps = [
     {
-      label: 'Create company workspace',
+      label: t('dash.step1'),
       done: true,
       to: '/app/settings',
-      cta: 'Settings',
+      cta: t('nav.settings'),
     },
     {
-      label: 'Add your first employee',
+      label: t('dash.step2'),
       done: employees.length > 0,
       to: '/app/employees',
-      cta: 'Add Employee',
+      cta: t('nav.employees'),
     },
     {
-      label: 'Assign employee salaries',
+      label: t('dash.step3'),
       done: salaryAssignments.length > 0,
       to: '/app/salary',
-      cta: 'Set Salaries',
+      cta: t('nav.salary'),
     },
     {
-      label: 'Run your first payroll',
+      label: t('dash.step4'),
       done: runs.length > 0,
       to: '/app/payroll',
-      cta: 'Run Payroll',
+      cta: t('nav.payroll'),
     },
   ];
   const completedSteps = setupSteps.filter((s) => s.done).length;
@@ -141,15 +143,15 @@ export function CompanyDashboardPage() {
   return (
     <div>
       <PageHeader
-        title={`Hello, ${activeCompany.trading_name || activeCompany.legal_name}`}
-        description="Your daily overview of people, payroll, leave, and loans."
+        title={`${t('dash.hello')}, ${activeCompany.trading_name || activeCompany.legal_name}`}
+        description={t('dash.subtitle')}
         actions={
           <>
             {hasPermission('employees.create') && (
               <Link to="/app/employees">
                 <Button variant="outline" size="sm">
                   <Users className="h-4 w-4" />
-                  Employees
+                  {t('nav.employees')}
                 </Button>
               </Link>
             )}
@@ -157,7 +159,7 @@ export function CompanyDashboardPage() {
               <Link to="/app/payroll">
                 <Button variant="accent" size="sm">
                   <Calculator className="h-4 w-4" />
-                  Run Payroll
+                  {t('nav.payroll')}
                 </Button>
               </Link>
             )}
@@ -174,43 +176,45 @@ export function CompanyDashboardPage() {
         />
       )}
 
-      {/* Guided Quick-Start Checklist for new companies */}
+      {/* Guided Quick-Start Checklist for new companies (2x2 on mobile!) */}
       {showSetupChecklist && (
-        <Card className="mb-6 border-brand-200 bg-brand-50/40">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <Card className="mb-5 border-brand-200 bg-brand-50/40 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <div>
-              <h2 className="text-sm font-bold text-navy">Quick Start Guide ({completedSteps}/{setupSteps.length} complete)</h2>
-              <p className="text-xs text-mutedInk">Follow these simple steps to run your first payroll smoothly.</p>
+              <h2 className="text-sm font-bold text-navy">
+                {t('dash.quickStart')} ({completedSteps}/{setupSteps.length})
+              </h2>
+              <p className="text-xs text-mutedInk">{t('dash.quickStartSub')}</p>
             </div>
-            <div className="h-2 w-32 overflow-hidden rounded-full bg-brand-100">
+            <div className="h-2 w-28 sm:w-32 overflow-hidden rounded-full bg-brand-100">
               <div
                 className="h-full bg-brand transition-all"
                 style={{ width: `${(completedSteps / setupSteps.length) * 100}%` }}
               />
             </div>
           </div>
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
             {setupSteps.map((step) => (
               <Link
                 key={step.label}
                 to={step.to}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-xs transition-all ${
+                className={`flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-[11px] sm:text-xs transition-all ${
                   step.done
                     ? 'border-brand-100 bg-white/80 text-mutedInk'
                     : 'border-slate-200 bg-white text-navy hover:border-brand shadow-sm'
                 }`}
               >
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   {step.done ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                    <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-emerald-500" />
                   ) : (
-                    <Circle className="h-4 w-4 shrink-0 text-brand-200" />
+                    <Circle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-brand-200" />
                   )}
                   <span className={step.done ? 'line-through truncate' : 'font-semibold truncate'}>
                     {step.label}
                   </span>
                 </div>
-                {!step.done && <ArrowRight className="h-3.5 w-3.5 shrink-0 text-brand" />}
+                {!step.done && <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-brand" />}
               </Link>
             ))}
           </div>
@@ -219,52 +223,52 @@ export function CompanyDashboardPage() {
 
       {/* Compact package bar */}
       {subscriptionQuery.data && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-xs shadow-card">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-xs shadow-card">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-navy">
-              {subscriptionQuery.data.plan?.name ?? '3 Months'} Package
+              {subscriptionQuery.data.plan?.name ?? '3 Months'}
             </span>
             <Badge tone={statusToBadgeTone(subscriptionQuery.data.status)}>
               {subscriptionQuery.data.status}
             </Badge>
             <span className="text-mutedInk">
-              Unlimited employees &amp; features • Renews {formatDate(subscriptionQuery.data.current_period_end)}
+              {t('dash.unlimited')} • {t('dash.renews')} {formatDate(subscriptionQuery.data.current_period_end)}
             </span>
           </div>
           <Link to="/app/subscription" className="font-semibold text-brand hover:underline">
-            Billing &amp; Plan
+            {t('dash.billingPlan')}
           </Link>
         </div>
       )}
 
-      {/* Focused 4-metric KPI strip with crisp colored icon tiles */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Focused 2x2 mobile / 4-col desktop KPI strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard
-          label="Active Staff"
+          label={t('dash.activeStaff')}
           value={employeesQuery.isLoading ? '…' : activeEmployees}
-          subtext={`${employees.length} total records`}
-          icon={<Users className="h-5 w-5" />}
+          subtext={`${employees.length} ${t('dash.totalRecords')}`}
+          icon={<Users className="h-4 w-4 sm:h-5 sm:w-5" />}
           iconTone="brand"
         />
         <StatCard
-          label="Last Net Payroll"
+          label={t('dash.lastNetPayroll')}
           value={payrollQuery.isLoading ? '…' : formatCurrency(latestRun?.total_net ?? 0, currency)}
-          subtext={latestRun ? `Status: ${latestRun.status.replace('_', ' ')}` : 'Not run yet'}
-          icon={<Calculator className="h-5 w-5" />}
+          subtext={latestRun ? latestRun.status.replace('_', ' ') : t('dash.notRunYet')}
+          icon={<Calculator className="h-4 w-4 sm:h-5 sm:w-5" />}
           iconTone="emerald"
         />
         <StatCard
-          label="Pending Leave"
+          label={t('dash.pendingLeave')}
           value={leaveQuery.isLoading ? '…' : pendingLeaves}
-          subtext="Waiting for review"
-          icon={<CalendarDays className="h-5 w-5" />}
+          subtext={t('dash.waitingReview')}
+          icon={<CalendarDays className="h-4 w-4 sm:h-5 sm:w-5" />}
           iconTone="amber"
         />
         <StatCard
-          label="Active Loans"
+          label={t('dash.activeLoans')}
           value={loansQuery.isLoading ? '…' : formatCurrency(activeLoansTotal, currency)}
-          subtext="Outstanding balance"
-          icon={<Banknote className="h-5 w-5" />}
+          subtext={t('dash.outstanding')}
+          icon={<Banknote className="h-4 w-4 sm:h-5 sm:w-5" />}
           iconTone="sky"
         />
       </div>

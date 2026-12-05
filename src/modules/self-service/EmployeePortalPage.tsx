@@ -51,7 +51,7 @@ function formatClockTime(iso: string | null | undefined): string {
 
 export function EmployeePortalPage() {
   const { activeCompany, user, profile, hasPermission, signOut } = useAuthTenant();
-  const { language, setLanguage } = useI18n();
+  const { language, toggleLanguage, t } = useI18n();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const companyId = activeCompany?.id;
@@ -191,8 +191,8 @@ export function EmployeePortalPage() {
               </Link>
             )}
             <div>
-              <p className="text-sm font-semibold leading-none">Employee Self-Service</p>
-              <p className="mt-0.5 text-[11px] text-slate-300">
+              <p className="text-sm font-semibold leading-none">{t('portal.title')}</p>
+              <p className="mt-0.5 text-[11px] text-white/80">
                 {activeCompany?.trading_name || activeCompany?.legal_name || 'MacRoll'}
               </p>
             </div>
@@ -201,11 +201,11 @@ export function EmployeePortalPage() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-white hover:bg-white/10 hover:text-white"
-              onClick={() => setLanguage(language === 'en' ? 'sw' : 'en')}
+              className="text-white hover:bg-white/15 hover:text-white"
+              onClick={toggleLanguage}
             >
-              <Globe className="h-4 w-4" />
-              {language.toUpperCase()}
+              <Globe className="h-3.5 w-3.5" />
+              <span>{language === 'sw' ? 'SW → EN' : 'EN → SW'}</span>
             </Button>
             <Button
               variant="ghost"

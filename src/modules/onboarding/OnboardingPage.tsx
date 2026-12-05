@@ -271,7 +271,7 @@ export function OnboardingPage() {
                 <p className="text-xs text-mutedInk">
                   Every package includes <strong>all HR &amp; Payroll features, unlimited employees, and unlimited branches</strong>. Just pick your billing duration:
                 </p>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   {(
                     [
                       { code: 'monthly', title: 'Monthly', price: 'TZS 55,000', desc: 'Billed every 1 month • All features unlocked' },

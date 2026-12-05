@@ -38,19 +38,19 @@ interface NavItem {
 }
 
 interface NavGroup {
-  title: string;
+  titleKey: string;
   items: NavItem[];
 }
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Menu',
+    titleKey: 'nav.group.menu',
     items: [
       { to: '/app/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, permission: 'company.view' },
     ],
   },
   {
-    title: 'People',
+    titleKey: 'nav.group.people',
     items: [
       { to: '/app/employees', labelKey: 'nav.employees', icon: Users, permission: 'employees.view' },
       { to: '/app/organization', labelKey: 'nav.organization', icon: Building2, permission: 'organization.view' },
@@ -60,7 +60,7 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Payroll',
+    titleKey: 'nav.group.payroll',
     items: [
       { to: '/app/salary', labelKey: 'nav.salary', icon: Wallet, permission: 'salary.view' },
       { to: '/app/payroll', labelKey: 'nav.payroll', icon: Calculator, permission: 'payroll.view' },
@@ -70,7 +70,7 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Workspace',
+    titleKey: 'nav.group.workspace',
     items: [
       { to: '/app/reports', labelKey: 'nav.reports', icon: BarChart3, permission: 'reports.view' },
       { to: '/app/notifications', labelKey: 'nav.notifications', icon: Bell },
@@ -169,9 +169,9 @@ export function WorkspaceLayout() {
       {/* Crisp Grouped Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
         {visibleGroups.map((group) => (
-          <div key={group.title}>
+          <div key={group.titleKey}>
             <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              {group.title}
+              {t(group.titleKey)}
             </p>
             <div className="space-y-0.5">
               {group.items.map((item) => {
@@ -308,18 +308,18 @@ export function WorkspaceLayout() {
 
           <div className="flex items-center gap-2">
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
               onClick={() => setLanguage(language === 'en' ? 'sw' : 'en')}
-              title="Switch Language (English / Swahili)"
+              title="Switch Language (English / Kiswahili)"
             >
-              <Globe className="h-4 w-4" />
-              <span className="uppercase">{language}</span>
+              <Globe className="h-3.5 w-3.5" />
+              <span>{language === 'sw' ? 'SW → EN' : 'EN → SW'}</span>
             </Button>
             {activeMembership?.is_owner && (
-              <Link to="/onboarding">
+              <Link to="/onboarding" className="hidden sm:inline-flex">
                 <Button variant="outline" size="sm">
-                  + Add Company
+                  {t('nav.addCompany')}
                 </Button>
               </Link>
             )}

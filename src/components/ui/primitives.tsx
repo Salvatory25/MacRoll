@@ -165,15 +165,15 @@ export function StatCard({
   };
 
   return (
-    <div className="macroll-card p-5 transition-shadow hover:shadow-elevated">
-      <div className="flex items-start justify-between gap-3">
+    <div className="macroll-card p-3.5 sm:p-5 transition-shadow hover:shadow-elevated">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-mutedInk">{label}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-navy">{value}</p>
-          {subtext && <p className="mt-1.5 text-xs text-mutedInk">{subtext}</p>}
+          <p className="text-[11px] sm:text-xs font-medium text-mutedInk truncate">{label}</p>
+          <p className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-bold tracking-tight text-navy truncate">{value}</p>
+          {subtext && <p className="mt-1 text-[11px] sm:text-xs text-mutedInk truncate">{subtext}</p>}
         </div>
         {icon && (
-          <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', iconToneClasses[iconTone])}>
+          <div className={cn('flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl', iconToneClasses[iconTone])}>
             {icon}
           </div>
         )}

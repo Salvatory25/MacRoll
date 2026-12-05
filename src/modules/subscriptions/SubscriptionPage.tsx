@@ -102,7 +102,7 @@ export function SubscriptionPage() {
         </Card>
       ) : null}
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-6">
         {plans.map((plan) => {
           const isCurrent = subscription?.plan_id === plan.id;
           return (

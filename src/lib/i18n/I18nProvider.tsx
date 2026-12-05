@@ -1,10 +1,11 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { LanguageCode } from '@/types/database';
 import { TRANSLATIONS } from './translations';
 
 interface I18nContextValue {
   language: LanguageCode;
   setLanguage: (lang: LanguageCode) => void;
+  toggleLanguage: () => void;
   t: (key: string, fallback?: string) => string;
 }
 
@@ -18,6 +19,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     return saved === 'sw' ? 'sw' : 'en';
   });
 
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+    }
+  }, [language]);
+
   const setLanguage = (lang: LanguageCode) => {
     setLanguageState(lang);
     if (typeof window !== 'undefined') {
@@ -25,10 +32,15 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const toggleLanguage = () => {
+    setLanguage(language === 'en' ? 'sw' : 'en');
+  };
+
   const value = useMemo<I18nContextValue>(
     () => ({
       language,
       setLanguage,
+      toggleLanguage,
       t: (key: string, fallback?: string) => TRANSLATIONS[language][key] ?? TRANSLATIONS.en[key] ?? fallback ?? key,
     }),
     [language],

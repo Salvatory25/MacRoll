@@ -139,7 +139,7 @@ export function SuperAdminDashboardPage() {
 
       {feedback && <AlertBanner tone={feedback.tone} message={feedback.text} className="mb-4" />}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <StatCard
           label="Registered Companies"
           value={companies.length}
@@ -372,7 +372,7 @@ export function SuperAdminSubscriptionsPage() {
 
       {feedback && <AlertBanner tone={feedback.tone} message={feedback.text} className="mb-4" />}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         {plans.map((plan) => {
           const isEditing = editingPlanId === plan.id;
           return (
@@ -839,7 +839,7 @@ export function SmsManagementDashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <StatCard label="Total SMS Logged" value={logs.length} subtext={`${otpCount} OTP • ${payrollCount} Payroll`} icon={<MessageSquare className="h-5 w-5" />} />
         <StatCard label="Submitted / Delivered" value={`${submitted} / ${delivered}`} subtext="202 Accepted vs Confirmed" icon={<CheckCircle2 className="h-5 w-5 text-emeraldBrand" />} />
         <StatCard label="Failed Submissions" value={failed} subtext="503 UNKNOWN retried safely" icon={<XCircle className="h-5 w-5 text-rose-600" />} />

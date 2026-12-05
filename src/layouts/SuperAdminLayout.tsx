@@ -148,9 +148,9 @@ export function SuperAdminLayout() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => setLanguage(language === 'en' ? 'sw' : 'en')}>
-              <Globe className="h-4 w-4" />
-              <span className="uppercase">{language}</span>
+            <Button variant="secondary" size="sm" onClick={() => setLanguage(language === 'en' ? 'sw' : 'en')}>
+              <Globe className="h-3.5 w-3.5" />
+              <span>{language === 'sw' ? 'SW → EN' : 'EN → SW'}</span>
             </Button>
           </div>
         </header>
